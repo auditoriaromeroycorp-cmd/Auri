@@ -1,0 +1,38 @@
+# Compila el instalador de Windows y lo publica como Release cada vez que se sube una etiqueta v1.2.3.
+# Las apps ya instaladas encuentran la versión nueva y se actualizan solas.
+name: Publicar versión
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar que la versión coincide con la etiqueta
+        shell: bash
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "package.json dice $PKG pero la etiqueta es $GITHUB_REF_NAME"; exit 1
+          fi
+
+      - name: Compilar y publicar
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
