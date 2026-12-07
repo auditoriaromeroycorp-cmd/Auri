@@ -1,10 +1,10 @@
-// Mis Pendientes — proceso principal (Electron)
+// Auri — proceso principal (Electron)
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, nativeImage, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { autoUpdater } = require('electron-updater');
 
-const APP_ID = 'com.romeroycorp.mispendientes';
+const APP_ID = 'com.romeroycorp.auri';
 const ICON = path.join(__dirname, 'build', 'icon.png');
 const startHidden = process.argv.includes('--hidden');
 
@@ -40,7 +40,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 520,
     show: false,
-    title: 'Mis Pendientes',
+    title: 'Auri',
     icon: ICON,
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,
@@ -71,7 +71,7 @@ function createWindow() {
     win.hide();
     if (!trayHintShown && Notification.isSupported()) {
       trayHintShown = true;
-      new Notification({ title: 'Mis Pendientes', body: 'Sigo aquí en la bandeja, cuidando tus recordatorios.', icon: ICON }).show();
+      new Notification({ title: 'Auri', body: 'Sigo aquí en la bandeja, cuidando tus recordatorios.', icon: ICON }).show();
     }
   });
 }
@@ -95,7 +95,7 @@ function buildTrayMenu(count = 0) {
 
 function createTray() {
   tray = new Tray(trayImage());
-  tray.setToolTip('Mis Pendientes');
+  tray.setToolTip('Auri');
   tray.setContextMenu(buildTrayMenu());
   tray.on('click', showWindow);
 }
@@ -115,7 +115,7 @@ autoUpdater.on('update-not-available', () => setUpdate('none', app.getVersion())
 autoUpdater.on('update-downloaded', (i) => {
   setUpdate('ready', i.version);
   if (Notification.isSupported()) {
-    const n = new Notification({ title: 'Mis Pendientes', body: `La versión ${i.version} está lista. Se instalará al reiniciar la app.`, icon: ICON });
+    const n = new Notification({ title: 'Auri', body: `La versión ${i.version} está lista. Se instalará al reiniciar la app.`, icon: ICON });
     n.on('click', showWindow);
     n.show();
   }
@@ -141,16 +141,16 @@ function firstRunSetup() {
 /* ---------- puente con la página ---------- */
 ipcMain.handle('notify', (_e, { body, taskId }) => {
   if (!Notification.isSupported()) return false;
-  const n = new Notification({ title: 'Mis Pendientes', body: String(body || '').slice(0, 300), icon: ICON });
+  const n = new Notification({ title: 'Auri', body: String(body || '').slice(0, 300), icon: ICON });
   n.on('click', () => { showWindow(); if (taskId) send('cmd', { cmd: 'open', id: taskId }); });
   n.show();
   return true;
 });
 ipcMain.on('status', (_e, { count, tip }) => {
   if (!tray) return;
-  tray.setToolTip(String(tip || 'Mis Pendientes').slice(0, 120));
+  tray.setToolTip(String(tip || 'Auri').slice(0, 120));
   tray.setContextMenu(buildTrayMenu(Number(count) || 0));
-  if (win) win.setTitle(count ? `Mis Pendientes (${count})` : 'Mis Pendientes');
+  if (win) win.setTitle(count ? `Auri (${count})` : 'Auri');
 });
 ipcMain.handle('info', () => ({
   version: app.getVersion(),

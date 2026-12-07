@@ -1,6 +1,6 @@
 {
-  "name": "mis-pendientes",
-  "productName": "Mis Pendientes",
+  "name": "auri",
+  "productName": "Auri",
   "version": "1.0.0",
   "description": "Pendientes, procesos paso a paso y recordatorios amables.",
   "author": "Romero y Corp",
@@ -13,8 +13,8 @@
     "release": "electron-builder --win --publish always"
   },
   "build": {
-    "appId": "com.romeroycorp.mispendientes",
-    "productName": "Mis Pendientes",
+    "appId": "com.romeroycorp.auri",
+    "productName": "Auri",
     "files": [
       "main.js",
       "preload.js",
@@ -29,18 +29,18 @@
       "icon": "build/icon.png"
     },
     "nsis": {
-      "artifactName": "Mis-Pendientes-Setup-${version}.${ext}",
+      "artifactName": "Auri-Setup-${version}.${ext}",
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Mis Pendientes"
+      "shortcutName": "Auri"
     },
     "publish": [
       {
         "provider": "github",
         "owner": "auditoriaromeroycorp-cmd",
-        "repo": "mis-pendientes"
+        "repo": "auri"
       }
     ]
   },

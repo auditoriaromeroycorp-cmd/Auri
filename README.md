@@ -1,10 +1,10 @@
-# Mis Pendientes
+# Auri
 
 App de escritorio para Windows: pendientes, procesos paso a paso, tiempo reservado y recordatorios amables. Se actualiza sola.
 
 ## Para mis compañeros: instalarla
 
-1. Entra a **Releases** de este repositorio y descarga `Mis-Pendientes-Setup-X.Y.Z.exe` de la versión más reciente.
+1. Entra a **Releases** de este repositorio y descarga `Auri-Setup-X.Y.Z.exe` de la versión más reciente.
 2. Ábrelo. Si Windows muestra "Windows protegió su PC", pulsa **Más información → Ejecutar de todas formas** (la app aún no tiene firma digital).
 3. Listo: queda en el menú Inicio, en el escritorio y junto al reloj (bandeja).
 

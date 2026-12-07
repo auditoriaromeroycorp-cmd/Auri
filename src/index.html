@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mis Pendientes</title>
+<title>Auri</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
 <link rel="stylesheet" href="../node_modules/@fontsource/montserrat/300.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/montserrat/400.css">
@@ -231,7 +231,7 @@ h2{font-size:15px;font-weight:700;margin:0 0 10px}
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="lcard" id="lcard">
     <svg class="logo"><use href="#logo"/></svg>
-    <h1 id="lTitle">Bienvenido</h1>
+    <h1 id="lTitle">Bienvenido a Auri</h1>
     <p class="mute" id="lSub">Tus pendientes, paso a paso y sin estrés.</p>
     <img class="avatar" id="lAvatar" alt="" hidden>
     <form class="lform" id="lform">
@@ -274,7 +274,7 @@ h2{font-size:15px;font-weight:700;margin:0 0 10px}
 
 <!-- hamburger menu -->
 <div class="veil left" id="navV"><nav class="sheet" aria-label="Menú">
-  <div class="shead"><div class="hello"><svg style="width:40px;height:40px"><use href="#logo"/></svg><b>Mis pendientes</b></div><button class="icon soft" data-close aria-label="Cerrar menú">✕</button></div>
+  <div class="shead"><div class="hello"><svg style="width:40px;height:40px"><use href="#logo"/></svg><b>Auri</b></div><button class="icon soft" data-close aria-label="Cerrar menú">✕</button></div>
   <div class="nav" id="nav">
     <button data-view="hoy"><svg><use href="#i-sun"/></svg>Hoy<span class="cnt" id="cHoy" hidden></span></button>
     <button data-view="todas"><svg><use href="#i-list"/></svg>Abiertos</button>
@@ -698,7 +698,7 @@ function nudge(body,t){
   acts.push(['En 15 min',()=>{S.lastNudge=Date.now()-(S.settings.every-15)*6e4;save()}]);
   toast(body,acts,true);
   if(api&&(document.visibilityState!=='visible'||!document.hasFocus()))api.notify(body,t?t.id:null).catch(()=>{});
-  document.title='• Mis Pendientes';setTimeout(()=>document.title='Mis Pendientes',8000);
+  document.title='• Auri';setTimeout(()=>document.title='Auri',8000);
 }
 function tick(){
   const now=new Date(),ms=now.getTime();
@@ -723,7 +723,7 @@ async function hash(p){
 }
 function paintLogin(){
   const n=firstName();
-  $('#lTitle').textContent=n?'Hola de nuevo, '+n:'Bienvenido';
+  $('#lTitle').textContent=n?'Hola de nuevo, '+n:'Bienvenido a Auri';
   $('#lName').hidden=!!(me?.name||S.name);
   $('#pinBox').hidden=!S.pinHash;
   $('#lGo').textContent=S.pinHash?'Desbloquear':'Entrar';
