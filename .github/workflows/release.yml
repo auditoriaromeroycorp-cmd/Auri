@@ -32,7 +32,10 @@ jobs:
             echo "package.json dice $PKG pero la etiqueta es $GITHUB_REF_NAME"; exit 1
           fi
 
+      # El código vive en este repositorio privado; los instaladores se publican en el
+      # repositorio público auri-actualizaciones, que es el que consultan las apps instaladas.
+      # RELEASES_TOKEN: clave de acceso con permiso de escritura (Contents) solo en auri-actualizaciones.
       - name: Compilar y publicar
         run: npx electron-builder --win --publish always
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}

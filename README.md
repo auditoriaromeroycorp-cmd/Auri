@@ -4,7 +4,7 @@ App de escritorio para Windows: pendientes, procesos paso a paso, tiempo reserva
 
 ## Para mis compañeros: instalarla
 
-1. Entra a **Releases** de este repositorio y descarga `Auri-Setup-X.Y.Z.exe` de la versión más reciente.
+1. Entra a https://github.com/auditoriaromeroycorp-cmd/auri-actualizaciones/releases y descarga `Auri-Setup-X.Y.Z.exe` de la versión más reciente.
 2. Ábrelo. Si Windows muestra "Windows protegió su PC", pulsa **Más información → Ejecutar de todas formas** (la app aún no tiene firma digital).
 3. Listo: queda en el menú Inicio, en el escritorio y junto al reloj (bandeja).
 
@@ -23,9 +23,16 @@ App de escritorio para Windows: pendientes, procesos paso a paso, tiempo reserva
    git push --follow-tags
    ```
    (`patch` = 1.0.0 → 1.0.1. Usa `minor` para cambios grandes.)
-4. GitHub Actions compila el instalador y crea el Release (unos 5 minutos, pestaña **Actions**). Las apps instaladas se actualizan solas.
+4. GitHub Actions compila el instalador y lo publica como Release en `auri-actualizaciones` (unos 5 minutos, pestaña **Actions**). Las apps instaladas se actualizan solas.
 
-> El repositorio debe ser **público** para que las apps de tus compañeros puedan descargar las actualizaciones sin contraseña.
+## Cómo están organizados los repositorios
+
+| Repositorio | Visibilidad | Contiene |
+|---|---|---|
+| `Auri` | Privado | El código (este repositorio). |
+| `auri-actualizaciones` | Público | Solo los instaladores. Es lo que consultan las apps para actualizarse. |
+
+El secreto `RELEASES_TOKEN` de este repositorio es una clave de acceso de GitHub con permiso **Contents: lectura y escritura** solo sobre `auri-actualizaciones`. Si caduca, crea otra igual y reemplaza el secreto.
 
 ## Desarrollo
 
