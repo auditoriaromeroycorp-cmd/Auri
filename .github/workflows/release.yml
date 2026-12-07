@@ -1,8 +1,10 @@
-# Compila el instalador de Windows y lo publica como Release cada vez que se sube una etiqueta v1.2.3.
-# Las apps ya instaladas encuentran la versión nueva y se actualizan solas.
+# Compila el instalador de Windows y lo publica como Release en auri-actualizaciones.
+# Se lanza a mano (pestaña Actions → Publicar versión → Run workflow) o al subir una etiqueta v1.2.3.
+# La versión publicada es la de package.json. Las apps ya instaladas se actualizan solas.
 name: Publicar versión
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
@@ -25,6 +27,7 @@ jobs:
         run: npm ci
 
       - name: Comprobar que la versión coincide con la etiqueta
+        if: github.ref_type == 'tag'
         shell: bash
         run: |
           PKG="v$(node -p "require('./package.json').version")"

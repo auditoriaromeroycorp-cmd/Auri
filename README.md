@@ -17,13 +17,12 @@ App de escritorio para Windows: pendientes, procesos paso a paso, tiempo reserva
 
 1. Haz los cambios (la app está en `src/index.html`; la ventana, la bandeja y las actualizaciones en `main.js`).
 2. Pruébala: `npm start`
-3. Sube el número de versión y crea la etiqueta:
-   ```
-   npm version patch
-   git push --follow-tags
-   ```
-   (`patch` = 1.0.0 → 1.0.1. Usa `minor` para cambios grandes.)
-4. GitHub Actions compila el instalador y lo publica como Release en `auri-actualizaciones` (unos 5 minutos, pestaña **Actions**). Las apps instaladas se actualizan solas.
+3. Sube el número de versión en `package.json` (`"version": "1.0.1"`). Cada publicación necesita un número nuevo.
+4. Sube los cambios a GitHub (GitHub Desktop: **Commit** y luego **Push origin**).
+5. En GitHub, repositorio **Auri** → pestaña **Actions** → **Publicar versión** → **Run workflow**.
+6. En unos 5 minutos el instalador aparece como Release en `auri-actualizaciones`. Las apps instaladas se actualizan solas.
+
+(Con terminal también funciona: `npm version patch` y `git push --follow-tags`.)
 
 ## Cómo están organizados los repositorios
 
