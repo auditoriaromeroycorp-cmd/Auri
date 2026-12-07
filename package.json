@@ -1,7 +1,7 @@
 {
   "name": "auri",
   "productName": "Auri",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pendientes, procesos paso a paso y recordatorios amables.",
   "author": "Romero y Corp",
   "main": "main.js",
