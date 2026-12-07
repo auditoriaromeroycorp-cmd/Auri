@@ -176,7 +176,12 @@ app.whenReady().then(() => {
   createWindow();
   createTray();
   setTimeout(() => checkUpdates(false), 8000);
-  setInterval(() => checkUpdates(false), 4 * 60 * 60 * 1000);
+  setInterval(() => checkUpdates(false), 60 * 60 * 1000);
+  // Revisa también al volver a mostrar la ventana, como mucho cada 10 minutos.
+  let lastShowCheck = Date.now();
+  win.on('show', () => {
+    if (Date.now() - lastShowCheck > 10 * 60 * 1000) { lastShowCheck = Date.now(); checkUpdates(false); }
+  });
 });
 
 app.on('before-quit', () => { quitting = true; });
