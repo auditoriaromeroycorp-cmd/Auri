@@ -139,11 +139,18 @@ function firstRunSetup() {
 }
 
 /* ---------- puente con la página ---------- */
+// Se guardan las notificaciones vivas para que Windows no pierda el clic si se liberan de memoria.
+const liveNotes = new Set();
 ipcMain.handle('notify', (_e, { body, taskId }) => {
   if (!Notification.isSupported()) return false;
   const n = new Notification({ title: 'Auri', body: String(body || '').slice(0, 300), icon: ICON });
-  n.on('click', () => { showWindow(); if (taskId) send('cmd', { cmd: 'open', id: taskId }); });
+  liveNotes.add(n);
+  const done = () => liveNotes.delete(n);
+  n.on('click', () => { done(); showWindow(); if (taskId) send('cmd', { cmd: 'open', id: taskId }); });
+  n.on('close', done);
+  n.on('failed', done);
   n.show();
+  setTimeout(done, 10 * 60 * 1000);
   return true;
 });
 ipcMain.on('status', (_e, { count, tip }) => {

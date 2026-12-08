@@ -359,7 +359,7 @@ button:hover{transform:translateY(-1px)}
 
 <!-- hamburger menu -->
 <div class="veil left" id="navV"><nav class="sheet" aria-label="Menú">
-  <div class="shead"><div class="hello"><svg style="width:40px;height:40px"><use href="#logo"/></svg><b>Auri</b></div><button class="burger x" data-close aria-label="Cerrar menú"><span></span></button></div>
+  <div class="shead"><div class="hello"><svg style="width:40px;height:40px"><use href="#logo"/></svg><div><b>Auri</b><br><span class="small mute" id="navVer"></span></div></div><button class="burger x" data-close aria-label="Cerrar menú"><span></span></button></div>
   <div class="nav" id="nav">
     <button data-view="hoy"><svg><use href="#i-sun"/></svg>Hoy<span class="cnt" id="cHoy" hidden></span></button>
     <button data-view="todas"><svg><use href="#i-list"/></svg>Abiertos</button>
@@ -417,7 +417,7 @@ button:hover{transform:translateY(-1px)}
   <div class="field"><label for="pinSet">PIN de bloqueo (4 dígitos, opcional)</label><div class="row" style="margin:0"><input id="pinSet" inputmode="numeric" maxlength="4" placeholder="••••" style="width:110px;text-align:center"><button class="soft" id="pinSave">Guardar</button><button class="soft" id="pinDel">Quitar</button></div><span class="small mute" id="pinMsg">Bloquea la pantalla de la app. Es un bloqueo de pantalla, no un cifrado.</span></div>
   <div class="field" id="deskBox" hidden><span class="flab">Aplicación</span>
     <div class="switch"><span>Abrir al iniciar Windows</span><button class="tog" id="loginTog" aria-pressed="false" aria-label="Abrir al iniciar Windows"></button></div>
-    <div class="row" style="margin:0"><button class="soft" id="updCheck">Buscar actualizaciones</button><button class="aq" id="updNow" hidden>Reiniciar y actualizar</button></div>
+    <div class="row" style="margin:0"><button class="soft" id="notifTest">Probar notificación</button><button class="soft" id="updCheck">Buscar actualizaciones</button><button class="aq" id="updNow" hidden>Reiniciar y actualizar</button></div>
     <span class="small mute"><span id="ver"></span> · <span id="updMsg"></span></span>
     <span class="small mute">Al cerrar la ventana, la app sigue en la bandeja (junto al reloj) para seguir avisándote.</span></div></div>
 
@@ -794,7 +794,7 @@ function nudge(body,t){
   const acts=[];if(t)acts.push(['Ver',()=>{S.sel=t.id;view='todas';q='';render();$('#detail').scrollIntoView({behavior:reduce?'auto':'smooth'})}]);
   acts.push(['En 15 min',()=>{S.lastNudge=Date.now()-(S.settings.every-15)*6e4;save()}]);
   toast(body,acts,true);
-  if(api&&(document.visibilityState!=='visible'||!document.hasFocus()))api.notify(body,t?t.id:null).catch(()=>{});
+  if(api)api.notify(body,t?t.id:null).catch(()=>{});
   document.title='• Auri';setTimeout(()=>document.title='Auri',8000);
 }
 function tick(){
@@ -870,6 +870,11 @@ if(api){
   api.onUpdate(u=>{$('#updMsg').textContent=updMsg(u);$('#updNow').hidden=u.state!=='ready';if(u.state==='ready')toast(`Hay una versión nueva (${u.version}) lista.`,[['Reiniciar ahora',()=>api.installUpdate()]],true)});
   $('#loginTog').addEventListener('click',async()=>{const on=$('#loginTog').getAttribute('aria-pressed')!=='true';const r=await api.setLogin(on);$('#loginTog').setAttribute('aria-pressed',!!r);sfx('tap')});
   $('#updCheck').addEventListener('click',()=>{$('#updMsg').textContent='Buscando actualizaciones…';api.checkUpdates()});
+  $('#notifTest').addEventListener('click',async()=>{
+    const ok=await api.notify('Así te llegarán los recordatorios de Auri.',null).catch(()=>false);
+    toast(ok?'Te envié una notificación de prueba. Si no la ves abajo a la derecha, revisa que “No molestar” esté apagado en Windows.':'Windows no permite notificaciones a Auri. Revisa Configuración → Sistema → Notificaciones.');sfx('bell');
+  });
+  api.info().then(i=>{$('#navVer').textContent='Versión '+i.version}).catch(()=>{});
   $('#updNow').addEventListener('click',()=>api.installUpdate());
 }
 
